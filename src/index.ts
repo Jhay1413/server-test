@@ -2,8 +2,8 @@ import express, { Request, Response, NextFunction } from 'express';
 import { MongoClient, Db } from 'mongodb';
 import cors from 'cors';
 import dotenv from 'dotenv';
+dotenv.config();
 const app = express();
-
 // Middleware
 app.use(cors({
   origin: '*',
@@ -12,7 +12,8 @@ app.use(cors({
 }));
 app.use(express.json());
 
-dotenv.config();
+
+
 
 // Configuration
 const MONGO_URI = process.env.MONGO_URI || '';
